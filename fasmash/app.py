@@ -1,4 +1,4 @@
-﻿from flask import Flask, render_template, send_from_directory, request, redirect
+from flask import Flask, render_template, request, redirect
 import os
 import random
 
@@ -43,4 +43,10 @@ def vote():
     scores[loser] = scores.get(loser, 0)
 
     print("Winner:", winner)
-    print("Loser
+    print("Loser:", loser)
+
+    return redirect("/")
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
